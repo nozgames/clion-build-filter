@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<idea-plugin>
+    <id>com.example.buildoutputfilter</id>
+    <name>Build Output Filter</name>
+    <version>1.0.0</version>
+    <vendor email="your-email@example.com" url="http://www.example.com">Your Name</vendor>
+
+    <description><![CDATA[
+        A plugin that allows filtering build output messages in CLion.
+        Features:
+        - Filter by message type (errors, warnings, info)
+        - Filter by text patterns
+        - Hide/show specific message categories
+        - Customizable filter rules
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <consoleFilterProvider implementation="com.example.buildoutputfilter.BuildOutputFilterProvider"/>
+        
+        <applicationConfigurable parentId="tools"
+                               instance="com.example.buildoutputfilter.FilterConfigurable"
+                               id="com.example.buildoutputfilter.FilterConfigurable"
+                               displayName="Build Output Filter"/>
+    </extensions>
+
+    <actions>
+        <group id="BuildOutputFilterActions" text="Build Filter" popup="true">
+            <action id="ToggleFilter" class="com.example.buildoutputfilter.ToggleFilterAction"
+                    text="Toggle Filter" description="Enable/disable build output filtering"/>
+            <action id="ConfigureFilter" class="com.example.buildoutputfilter.ConfigureFilterAction"
+                    text="Configure Filters" description="Configure filtering rules"/>
+        </group>
+    </actions>
+</idea-plugin>
